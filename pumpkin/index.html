@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PumpKin: Shared-Dynamics Imagination Approach to Long-tailed Video Scene Graph Generation</title>
+  <meta name="description" content="Academic project page for PumpKin: Shared-Dynamics Imagination Approach to Long-tailed Video Scene Graph Generation (arXiv:2612.00182)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="top-nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">PumpKin</a>
+      <div class="nav-links">
+        <a href="#abstract">Abstract</a>
+        <a href="#motivation">Motivation</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#qualitative">Qualitative</a>
+        <a href="#bibtex">BibTeX</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top" class="container">
+    <!-- Hero / Paper Header -->
+    <header class="hero">
+      <div class="venue-badge">arXiv:2612.00182 [cs.CV]</div>
+      <h1 class="paper-title">
+        <span class="brand-accent">PumpKin</span>: Shared-Dynamics Imagination Approach to Long-tailed Video Scene Graph Generation
+      </h1>
+
+      <div class="authors">
+        <span class="author">Huu-Thien Tran<sup>1</sup></span>
+        <span class="author">Thanh-Dat Truong<sup>1</sup></span>
+        <span class="author">Nemanja Djuric<sup>2</sup></span>
+        <span class="author">Khoa Luu<sup>1</sup></span>
+      </div>
+
+      <div class="affiliations">
+        <span><sup>1</sup>CVIU Lab, University of Arkansas, AR, USA</span>
+        <span class="sep">&middot;</span>
+        <span><sup>2</sup>Aurora Innovation</span>
+      </div>
+
+      <div class="action-links">
+        <a class="btn btn-primary" href="https://arxiv.org/abs/2612.00182" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          arXiv
+        </a>
+        <a class="btn btn-secondary" href="https://arxiv.org/pdf/2612.00182" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          PDF
+        </a>
+        <span class="btn btn-disabled" title="Code and models will be published to the research community">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Code (Coming Soon)
+        </span>
+        <a class="btn btn-secondary" href="#bibtex">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+          BibTeX
+        </a>
+      </div>
+    </header>
+
+    <!-- Key Highlights -->
+    <section class="highlights" aria-label="Key contributions">
+      <div class="highlight-card">
+        <div class="highlight-tag tag-slate">Core Insight</div>
+        <h3>Dynamical Kinship</h3>
+        <p>
+          Predicates share patterns of interaction-state evolution. A shared latent dynamics model transfers plausible motion variations across predicates without synthesizing video frames.
+        </p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-tag tag-blue">Training &middot; PUMP</div>
+        <h3>Screened Imagination</h3>
+        <p>
+          Allocates imagined latent proposals to rare, difficult, and weakly supported predicates, then screens them against a reference bank to suppress incompatible states.
+        </p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-tag tag-amber">Inference &middot; KIN</div>
+        <h3>Kinship-Guided Nudging</h3>
+        <p>
+          Compares forecast and predecessor evidence from the frozen dynamics model to apply bounded, confidence- and rarity-aware logit refinements at test time.
+        </p>
+      </div>
+    </section>
+
+    <!-- Abstract -->
+    <section id="abstract" class="section">
+      <h2>Abstract</h2>
+      <p class="abstract-text">
+        Video scene graph generation learns evolving relationships from annotations with highly unequal predicate frequencies. Class balancing adjusts the influence of tail relations, but their few observations may still cover only a narrow range of interaction states. We investigate whether <em>dynamical kinship</em>, shared patterns of interaction-state evolution across predicates, can help supply some of this missing variation. A balanced-risk analysis separates class-prior correction from the estimation of within-relation losses. It also characterizes the mismatch introduced by imagined states and identifies when screening reduces contamination without excessively suppressing valid variation. This perspective motivates <strong>PumpKin</strong>, which uses dynamical kinship across predicates to supplement the few observed examples of a tail relation with plausible variations in how that relation unfolds. <em>Predictive supplementation via imagined proposals</em> (<strong>PUMP</strong>) generates additional interaction states and screens them for compatibility before training. <em>Kinship-guided inference nudging</em> (<strong>KIN</strong>) draws on predictive kinship to refine relation predictions through bounded score corrections. Experiments on PVSG and SVG2-V under a supplied-track protocol show significantly improved temporal relation localization and frame-level prediction, with larger gains for tail relations.
+      </p>
+    </section>
+
+    <!-- Motivation -->
+    <section id="motivation" class="section">
+      <h2>Motivation: Beyond Class-Prior Reweighting</h2>
+      <div class="two-col-motivation">
+        <div class="motivation-text">
+          <p>
+            Class-balanced losses and logit adjustment correct <strong>class-prior imbalance</strong>, giving rare predicates equal weight in the target risk. However, equal importance does not ensure equally informative observations.
+          </p>
+          <p>
+            When a tail predicate such as <em>clean</em> has only 19 training records, reweighting those examples cannot supply missing interaction configurations (e.g., wiping a vertical window vs. a horizontal table).
+          </p>
+          <p>
+            <strong>PumpKin</strong> bridges this gap in latent space: a shared dynamics model trained across all predicates proposes plausible continuations for sparse relations, while relation-conditioned screening retains compatible states and rejects mismatched proposals.
+          </p>
+        </div>
+        <figure class="figure-card compact">
+          <img src="assets/fig1_motivation.png" alt="Figure 1: Class-prior imbalance vs. within-class estimation precision in long-tail VidSGG" loading="lazy" />
+          <figcaption>
+            <strong>Figure 1.</strong> Top: Training relation counts (square-root scale) and predicate-wise Recall@100 comparing RelateAnything with PumpKin. Bottom: Reweighting adjusts observed examples' contributions without supplying missing configurations; PumpKin adds screened imagined latent states to extend coverage.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Method -->
+    <section id="method" class="section">
+      <h2>Method Overview</h2>
+      <figure class="figure-card">
+        <img src="assets/fig2_overview.png" alt="Figure 2: Overview of the PumpKin pipeline" loading="lazy" />
+        <figcaption>
+          <strong>Figure 2. Overview of PumpKin.</strong> A frozen encoder extracts subject&ndash;object interaction states to train the shared dynamics model $q_\phi$, which is then frozen. <strong>PUMP</strong> supplements sparse observations with relation-compatible imagined states to train a lightweight residual adapter $\theta$. <strong>KIN</strong> compares forecast and predecessor probabilities at inference to apply bounded logit corrections.
+        </figcaption>
+      </figure>
+
+      <div class="method-steps">
+        <div class="method-step">
+          <div class="step-num">1</div>
+          <div>
+            <h3>Shared Predictive Kinship Dynamics</h3>
+            <p>
+              From a frozen encoder extracting latent subject&ndash;object states $z_t$, we train a label-agnostic world model $q_\phi(z' \mid h_t, c_t, \Delta)$ on observed transitions within annotated relation segments. Because parameters are shared across predicates, motion patterns learned from frequent relations can inform rare ones.
+            </p>
+          </div>
+        </div>
+        <div class="method-step">
+          <div class="step-num">2</div>
+          <div>
+            <h3>PUMP: Screened Imagination during Training</h3>
+            <p>
+              A finite imagination budget is allocated by combining predicate <strong>rarity</strong>, <strong>difficulty</strong>, and <strong>support sparsity</strong>. For each selected predicate, PUMP samples a continuation from $q_\phi$ to form an imagined state $\tilde{z} = z + \rho(z' - z)$ and screens it against a bank of observed predicate states. Accepted proposals supervise only a zero-initialized residual adapter $\theta$ via positive-only loss alongside observed-state BCE and logit regularization.
+            </p>
+          </div>
+        </div>
+        <div class="method-step">
+          <div class="step-num">3</div>
+          <div>
+            <h3>KIN: Kinship-Guided Refinements at Inference</h3>
+            <p>
+              At test time, KIN generates first-horizon forecasts from the preceding pair history and measures the signed log-odds change relative to the predecessor state. This kinship evidence is modulated by current prediction confidence and class rarity, then clipped to a bounded residual correction before pair-score fusion and ranking.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quantitative Results -->
+    <section id="results" class="section">
+      <h2>Experimental Results</h2>
+      <p class="section-lead">
+        Evaluated on <strong>PVSG</strong> (338 train / 62 val videos) and <strong>SVG2-V</strong> (7,000 train / 835 val videos) under a supplied-track protocol at 1 Hz. PumpKin consistently improves both temporal relation localization and frame-level recognition, with the largest gains on tail predicates.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Dataset results">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="pvsg">PVSG</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="svg2">SVG2-V</button>
+      </div>
+
+      <!-- PVSG Tab -->
+      <div class="tab-panel active" id="tab-pvsg" role="tabpanel">
+        <h3 class="table-title">Temporal Relation Localization &mdash; PVSG (R / mR@K, %)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th rowspan="2">Method</th>
+                <th colspan="3">vIoU = 0.5</th>
+                <th colspan="3">vIoU = 0.1</th>
+              </tr>
+              <tr>
+                <th>R / mR@20</th>
+                <th>R / mR@50</th>
+                <th>R / mR@100</th>
+                <th>R / mR@20</th>
+                <th>R / mR@50</th>
+                <th>R / mR@100</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="context-row">
+                <td>OpenPVSG IPS+T<sup>&dagger;</sup></td>
+                <td>9.43 / 6.40</td>
+                <td>17.87 / 10.27</td>
+                <td>24.75 / 11.68</td>
+                <td>13.54 / 9.23</td>
+                <td>24.97 / 14.84</td>
+                <td>34.85 / 18.38</td>
+              </tr>
+              <tr class="context-row">
+                <td>SegPVSG VPS<sup>&dagger;</sup></td>
+                <td>6.10 / 5.16</td>
+                <td>10.88 / 7.96</td>
+                <td>18.31 / 10.60</td>
+                <td>10.32 / 10.89</td>
+                <td>18.20 / 15.83</td>
+                <td>30.08 / 21.73</td>
+              </tr>
+              <tr class="context-row">
+                <td>UNO (R50)<sup>&dagger;</sup></td>
+                <td>8.55 / 2.31</td>
+                <td>14.54 / 4.21</td>
+                <td>19.98 / 6.98</td>
+                <td>11.65 / 3.04</td>
+                <td>20.87 / 6.48</td>
+                <td>29.30 / 10.28</td>
+              </tr>
+              <tr class="divider-row">
+                <td>RelateAnything (Baseline)</td>
+                <td>17.54 / 11.88</td>
+                <td>26.53 / 16.98</td>
+                <td>32.52 / 20.27</td>
+                <td>26.19 / 20.57</td>
+                <td>39.51 / 32.83</td>
+                <td>49.94 / 41.28</td>
+              </tr>
+              <tr>
+                <td>+ KIN</td>
+                <td>17.66 / 12.14</td>
+                <td>26.73 / 16.84</td>
+                <td>32.59 / 20.10</td>
+                <td>26.86 / 21.58</td>
+                <td>38.33 / 32.89</td>
+                <td>49.96 / 41.37</td>
+              </tr>
+              <tr>
+                <td>+ PUMP</td>
+                <td><strong>19.98</strong> / 14.01</td>
+                <td>28.19 / 18.99</td>
+                <td><strong>35.41</strong> / 22.79</td>
+                <td>29.15 / 26.97</td>
+                <td><strong>43.77</strong> / 40.33</td>
+                <td>54.25 / 47.22</td>
+              </tr>
+              <tr class="ours-row">
+                <td><strong>PumpKin (Ours)</strong></td>
+                <td>19.20 / <strong>14.18</strong></td>
+                <td><strong>28.56 / 19.55</strong></td>
+                <td>35.00 / <strong>22.87</strong></td>
+                <td><strong>29.30 / 27.27</strong></td>
+                <td><strong>43.77 / 40.36</strong></td>
+                <td><strong>54.27 / 47.41</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="table-title">Frame-Level Recognition &mdash; PVSG (Mask-based R / mR@K, %)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>R / mR@20</th>
+                <th>R / mR@50</th>
+                <th>R / mR@100</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>RelateAnything (Baseline)</td>
+                <td>37.28 / 30.11</td>
+                <td>53.54 / 44.25</td>
+                <td>65.38 / 54.95</td>
+              </tr>
+              <tr>
+                <td>+ KIN</td>
+                <td>37.23 / 30.38</td>
+                <td>53.61 / 44.53</td>
+                <td>65.69 / 55.22</td>
+              </tr>
+              <tr>
+                <td>+ PUMP</td>
+                <td>42.78 / 34.59</td>
+                <td>57.98 / 48.63</td>
+                <td>69.07 / 59.31</td>
+              </tr>
+              <tr class="ours-row">
+                <td><strong>PumpKin (Ours)</strong></td>
+                <td><strong>42.93 / 34.86</strong></td>
+                <td><strong>58.36 / 49.59</strong></td>
+                <td><strong>69.66 / 60.12</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SVG2-V Tab -->
+      <div class="tab-panel" id="tab-svg2" role="tabpanel">
+        <h3 class="table-title">Temporal Relation Localization &mdash; SVG2-V (R / mR@K, %)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th rowspan="2">Method</th>
+                <th colspan="3">vIoU = 0.5</th>
+                <th colspan="3">vIoU = 0.1</th>
+              </tr>
+              <tr>
+                <th>R / mR@20</th>
+                <th>R / mR@50</th>
+                <th>R / mR@100</th>
+                <th>R / mR@20</th>
+                <th>R / mR@50</th>
+                <th>R / mR@100</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="context-row">
+                <td>OpenPVSG VPS<sup>&dagger;</sup></td>
+                <td>12.46 / 17.60</td>
+                <td>24.67 / 21.91</td>
+                <td>33.45 / 24.45</td>
+                <td>16.58 / 27.07</td>
+                <td>34.39 / 35.11</td>
+                <td>47.85 / 40.95</td>
+              </tr>
+              <tr class="context-row">
+                <td>SegPVSG VPS<sup>&dagger;</sup></td>
+                <td>6.54 / 17.89</td>
+                <td>14.27 / 23.46</td>
+                <td>24.54 / 27.14</td>
+                <td>9.01 / 33.65</td>
+                <td>20.04 / 45.40</td>
+                <td>34.30 / 53.91</td>
+              </tr>
+              <tr class="context-row">
+                <td>UNO (R50)<sup>&dagger;</sup></td>
+                <td>9.81 / 16.88</td>
+                <td>18.84 / 21.36</td>
+                <td>28.54 / 24.59</td>
+                <td>12.24 / 30.38</td>
+                <td>24.10 / 39.71</td>
+                <td>36.68 / 46.56</td>
+              </tr>
+              <tr class="divider-row">
+                <td>RelateAnything (Baseline)</td>
+                <td>12.32 / 14.57</td>
+                <td>20.87 / 18.88</td>
+                <td>27.73 / 22.08</td>
+                <td>16.25 / 19.96</td>
+                <td>29.24 / 27.57</td>
+                <td>40.54 / 36.44</td>
+              </tr>
+              <tr>
+                <td>+ KIN</td>
+                <td>13.50 / 14.78</td>
+                <td>22.61 / 19.27</td>
+                <td>29.65 / 22.69</td>
+                <td>18.05 / 20.59</td>
+                <td>31.59 / 29.55</td>
+                <td>43.32 / 40.39</td>
+              </tr>
+              <tr>
+                <td>+ PUMP</td>
+                <td>14.54 / 19.14</td>
+                <td>24.84 / 25.01</td>
+                <td>32.62 / 28.22</td>
+                <td>19.07 / 33.08</td>
+                <td>33.88 / 43.32</td>
+                <td>46.27 / 51.89</td>
+              </tr>
+              <tr class="ours-row">
+                <td><strong>PumpKin (Ours)</strong></td>
+                <td><strong>14.85 / 19.21</strong></td>
+                <td><strong>25.48 / 25.07</strong></td>
+                <td><strong>33.53 / 28.65</strong></td>
+                <td><strong>19.62 / 34.53</strong></td>
+                <td><strong>34.92 / 46.26</strong></td>
+                <td><strong>47.94 / 54.14</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="table-title">Frame-Level Recognition &mdash; SVG2-V (Mask-based R / mR@K, %)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>R / mR@20</th>
+                <th>R / mR@50</th>
+                <th>R / mR@100</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>RelateAnything (Baseline)</td>
+                <td>33.48 / 35.62</td>
+                <td>51.61 / 56.66</td>
+                <td>64.62 / 69.42</td>
+              </tr>
+              <tr>
+                <td>+ KIN</td>
+                <td>33.40 / 35.99</td>
+                <td>51.74 / 57.22</td>
+                <td>64.93 / 70.30</td>
+              </tr>
+              <tr>
+                <td>+ PUMP</td>
+                <td>37.00 / 45.30</td>
+                <td>56.57 / 66.23</td>
+                <td>69.31 / 78.23</td>
+              </tr>
+              <tr class="ours-row">
+                <td><strong>PumpKin (Ours)</strong></td>
+                <td><strong>37.02 / 46.81</strong></td>
+                <td><strong>56.62 / 66.48</strong></td>
+                <td><strong>69.62 / 78.99</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p class="table-note">
+        <sup>&dagger;</sup> Prior-method results follow released protocols and are shown for context rather than direct supplied-track comparison.
+      </p>
+
+      <!-- Head vs Tail Gains -->
+      <figure class="figure-card narrow">
+        <img src="assets/fig4_gains.png" alt="Figure 4: Supplied-track gains by relation-frequency group" loading="lazy" />
+        <figcaption>
+          <strong>Figure 4. Gains by relation-frequency group.</strong> Mean gain (percentage points) over RelateAnything for recognition and temporal localization. PUMP accounts for the primary improvement, while KIN provides additional gains especially on tail predicates (up to +20.67 pp on SVG2-V tail localization at vIoU &ge; 0.1).
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- Qualitative Results -->
+    <section id="qualitative" class="section">
+      <h2>Qualitative Examples</h2>
+      <div class="qual-grid">
+        <figure class="figure-card">
+          <img src="assets/fig5_temporal.png" alt="Figure 5: Temporal relation localization examples" loading="lazy" />
+          <figcaption>
+            <strong>Figure 5. Temporal relation localization.</strong> PumpKin aligns predicted intervals much more closely with ground truth for <em>adult&ndash;child guiding</em> (vIoU 0.292 &rarr; 0.960) and <em>adult&ndash;cat playing with</em> (vIoU 0.544 &rarr; 0.750). Blue: ground truth; Red: RelateAnything; Green: PumpKin.
+          </figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="assets/fig6_qualitative.png" alt="Figure 6: Frame-level relation predictions" loading="lazy" />
+          <figcaption>
+            <strong>Figure 6. Frame-level relation predictions.</strong> Scene graphs from (a) RelateAnything, (b) +KIN, (c) +PUMP, and (d) +PUMPKIN. In the cleaning examples, PUMP replaces implausible <em>wearing</em> with <em>cleaning</em>, while KIN recovers <em>holding</em> between the person and the rag.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- BibTeX -->
+    <section id="bibtex" class="section">
+      <div class="bibtex-header">
+        <h2>BibTeX</h2>
+        <button id="copy-bibtex" class="btn btn-secondary btn-sm" type="button">Copy BibTeX</button>
+      </div>
+      <pre class="bibtex-box"><code id="bibtex-code">@article{tran2026pumpkin,
+  title={PumpKin: Shared-Dynamics Imagination Approach to Long-tailed Video Scene Graph Generation},
+  author={Tran, Huu-Thien and Truong, Thanh-Dat and Djuric, Nemanja and Luu, Khoa},
+  journal={arXiv preprint arXiv:2612.00182},
+  year={2026}
+}</code></pre>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        CVIU Lab, University of Arkansas &middot; Project page for <em>PumpKin</em> (arXiv:2612.00182).
+      </p>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Zoomed figure">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close zoom">&times;</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="" />
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
